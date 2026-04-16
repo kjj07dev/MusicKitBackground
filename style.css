@@ -37,13 +37,20 @@ body {
    Visualizer Canvas
 --------------------- */
 #audio-visualizer {
-    position: absolute;
-    top: 0;
-    left: 0;
     width: 100%;
     height: 100%;
-    z-index: 1; /* Behind everything */
-    pointer-events: none;
+    display: block;
+}
+
+.visualizer-bar-container {
+    width: 600px;
+    height: 100px;
+    margin-top: 20px;
+    position: relative;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.2);
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+    overflow: hidden;
 }
 
 /* --------------------
@@ -150,17 +157,60 @@ body {
 } */
 
 .playlist-header {
-    padding: 20px;
+    padding: 15px 20px;
     border-bottom: 1px solid var(--glass-border);
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    flex-direction: column;
+    gap: 15px;
 }
 
-.playlist-header h2 {
-    font-size: 1.4rem;
-    font-weight: 600;
+.playlist-title-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
+
+#playlist-select {
+    flex-grow: 1;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-main);
+    border: 1px solid var(--glass-border);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.1rem;
+    outline: none;
+    cursor: pointer;
+}
+
+#playlist-select option {
+    background: var(--bg-color);
+    color: var(--text-main);
+}
+
+.playlist-title-area button {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    color: var(--text-muted);
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.playlist-title-area button:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--text-main);
+}
+
+.playlist-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+
+
 
 .playlist-actions button {
     background: none;
@@ -353,19 +403,25 @@ body {
 }
 
 #volume-slider {
-    width: 100px;
+    width: 150px;
     -webkit-appearance: none;
-    height: 5px;
-    background: rgba(255, 255, 255, 0.1);
+    height: 6px;
+    background: rgba(255, 255, 255, 0.2);
     border-radius: 3px;
     cursor: pointer;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.5);
 }
 #volume-slider::-webkit-slider-thumb {
     -webkit-appearance: none;
-    width: 12px;
-    height: 12px;
+    width: 16px;
+    height: 16px;
     border-radius: 50%;
-    background: var(--text-main);
+    background: var(--primary-color);
+    box-shadow: 0 0 10px var(--primary-hover);
+    transition: transform 0.1s;
+}
+#volume-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
 }
 
 .ctrl-btn {

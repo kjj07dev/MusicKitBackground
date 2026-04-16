@@ -10,8 +10,7 @@
 </head>
 <body>
     <div id="app-container">
-        <!-- Background Canvas for Audio Visualizer -->
-        <canvas id="audio-visualizer"></canvas>
+        <!-- Removed absolute canvas from here -->
 
         <!-- CD Cover representing playing music -->
         <div class="cd-display-container">
@@ -23,12 +22,23 @@
                 <h1 id="track-title">Waiting for Music...</h1>
                 <p id="track-artist">Drag & Drop or Add files</p>
             </div>
+            
+            <!-- Linear Visualizer under album -->
+            <div class="visualizer-bar-container">
+                <canvas id="audio-visualizer"></canvas>
+            </div>
         </div>
 
         <!-- Floating Playlist Sidebar -->
         <aside class="playlist-sidebar" id="playlist-sidebar">
             <div class="playlist-header">
-                <h2>Playlist</h2>
+                <div class="playlist-title-area">
+                    <select id="playlist-select">
+                        <option value="0">Playlist 1</option>
+                    </select>
+                    <button id="btn-edit-playlist" title="Rename Playlist"><i class="fa-solid fa-pen"></i></button>
+                    <button id="btn-add-playlist" title="New Playlist"><i class="fa-solid fa-folder-plus"></i></button>
+                </div>
                 <div class="playlist-actions">
                     <button id="btn-add-file" title="Add Files"><i class="fa-solid fa-plus"></i></button>
                     <button id="btn-delete-selected" title="Delete Selected Items"><i class="fa-solid fa-trash"></i></button>
