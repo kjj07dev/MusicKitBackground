@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Background Player</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-container">
+        <!-- Background Canvas for Audio Visualizer -->
+        <canvas id="audio-visualizer"></canvas>
+
+        <!-- CD Cover representing playing music -->
+        <div class="cd-display-container">
+            <div class="cd-wrapper" id="cd-wrapper">
+                <img id="cd-cover" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><rect width='400' height='400' fill='%23111'/><circle cx='200' cy='200' r='60' fill='%23222'/></svg>" alt="Album Cover">
+                <div class="cd-hole"></div>
+            </div>
+            <div class="track-info">
+                <h1 id="track-title">Waiting for Music...</h1>
+                <p id="track-artist">Drag & Drop or Add files</p>
+            </div>
+        </div>
+
+        <!-- Floating Playlist Sidebar -->
+        <aside class="playlist-sidebar" id="playlist-sidebar">
+            <div class="playlist-header">
+                <h2>Playlist</h2>
+                <div class="playlist-actions">
+                    <button id="btn-add-file" title="Add Files"><i class="fa-solid fa-plus"></i></button>
+                    <button id="btn-delete-selected" title="Delete Selected Items"><i class="fa-solid fa-trash"></i></button>
+                    <input type="file" id="file-input" multiple accept="audio/*">
+                </div>
+            </div>
+            <div class="playlist-content" id="playlist-content">
+                <ul id="playlist-ul">
+                    <!-- Playlist items will be appended here -->
+                </ul>
+            </div>
+            <div class="playlist-info">
+                <small>Ctrl/Shift + Click to select multiple</small>
+            </div>
+        </aside>
+
+        <!-- Bottom Controls -->
+        <div class="controls-container glass-panel">
+            <div class="progress-area">
+                <span id="time-current">0:00</span>
+                <input type="range" id="progress-bar" min="0" max="100" value="0">
+                <span id="time-total">0:00</span>
+            </div>
+            <div class="controls-main">
+                <div class="left-controls">
+                    <div class="volume-container">
+                        <button id="btn-mute"><i class="fa-solid fa-volume-high" id="volume-icon"></i></button>
+                        <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.5">
+                    </div>
+                </div>
+                
+                <div class="center-controls">
+                    <button id="btn-prev" class="ctrl-btn"><i class="fa-solid fa-backward-step"></i></button>
+                    <button id="btn-play-pause" class="ctrl-btn play-btn"><i class="fa-solid fa-play" id="play-icon"></i></button>
+                    <button id="btn-next" class="ctrl-btn"><i class="fa-solid fa-forward-step"></i></button>
+                </div>
+                
+                <div class="right-controls">
+                    <button id="btn-speed" class="speed-btn">1.0x</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Drag Over Overlay -->
+        <div id="drag-overlay" class="hidden">
+            <div class="drag-content">
+                <i class="fa-solid fa-file-audio"></i>
+                <h2>Drop Audio Files to Add</h2>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jsmediatags/3.9.5/jsmediatags.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
